@@ -35,7 +35,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify-client:
+    if: github.repository == 'TechCraft-Solutions/Viewport'
+    name: Check public hub permissions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: rusnakdima/nosql_orm
+          ref: 14cc50b1c270e6286193ba536ef5eaaec42c231d
+          persist-credentials: false
+      - name: Build permission check
+        run: cargo build --features mongo --bin forge-check-client
+      - name: Require scoped read access before embedding the connection
+        env:
+          FORGE_HUB_URI: ${{ secrets.FORGE_HUB_URI }}
+          FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
+        run: target/debug/forge-check-client
+
   release:
+    needs: verify-client
     if: github.repository == 'TechCraft-Solutions/Viewport'
     name: Release
     uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.19
