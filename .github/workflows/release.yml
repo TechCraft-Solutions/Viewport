@@ -51,8 +51,8 @@ jobs:
       tag: ${{ inputs.tag || '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
-      # hub.env is public. Keep authenticated connections on the operator's device.
-      FORGE_HUB_URI: ${{ !contains(secrets.FORGE_HUB_URI, '@') && !contains(secrets.FORGE_HUB_URI, '?') && secrets.FORGE_HUB_URI || 'mongodb://127.0.0.1:27018/' }}
+      # The shared packager embeds this value. Use a deployment-specific hub account.
+      FORGE_HUB_URI: ${{ secrets.FORGE_HUB_URI }}
       FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
       ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
