@@ -4,6 +4,14 @@ All notable changes to Viewport are documented here.
 
 ## [Unreleased]
 
+## [0.1.2]
+
+- Review VNC and RDP destinations on Android and open an installed viewer.
+  Tested with AVNC and Microsoft Windows App. The viewer manages credentials,
+  certificate prompts and disconnect. Linux continues to use TigerVNC and Remmina.
+- Restore offline Android icons and use the configured release hub.
+- Direct viewer launch is available on Android and Linux only.
+
 ## [0.1.1]
 
 - Linux desktop users can review and open VNC and RDP connections with

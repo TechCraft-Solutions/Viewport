@@ -4,10 +4,10 @@ name: Release
 # TechCraft-Solutions/forge-ci: app-release.yml builds every platform and
 # attaches the artifacts to one GitHub Release.
 #
-#   git tag v0.1.1 && git push techcraft v0.1.1
+#   git tag v0.1.2 && git push techcraft v0.1.2
 #
 # A manual run (workflow_dispatch) rebuilds and republishes an existing tag.
-# v0.1.1 uses the tested engine revisions through shared workflow inputs.
+# v0.1.2 uses the tested engine revisions through shared workflow inputs.
 # Other versions retain the defaults in ci/pinned-refs.env.
 #
 # content_mode: hub ships content-free packages: the program pulls its whole
@@ -43,11 +43,11 @@ jobs:
       app_name: Viewport
       app_slug: viewport
       bundle_id: com.tcs.viewport
-      app_description: Remote desktop connections with VNC and RDP on Linux
+      app_description: Remote desktop connections with VNC and RDP on Linux and Android
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
-      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.1' && '33c59c8d8118af9b6b8e97c6da8fda8c0a509102' || '' }}
-      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.1' && '5f6dbef9834199224bfe98a30af0b38c2ca57289' || '' }}
+      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '22963e6eae821dc4f176c125fa1dd6c88da10169' || '' }}
+      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '5f6dbef9834199224bfe98a30af0b38c2ca57289' || '' }}
       tag: ${{ inputs.tag || '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
