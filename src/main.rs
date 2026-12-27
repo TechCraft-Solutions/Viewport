@@ -3,5 +3,6 @@
 // layout, data and live-update behaviour lives in the hub content for
 // com.tcs.viewport and the engine.
 fn main() {
+  forge::platform::set_launcher_icon(include_bytes!("../packaging/viewport.png"));
   forge::start("com.tcs.viewport").expect("forge app failed");
 }

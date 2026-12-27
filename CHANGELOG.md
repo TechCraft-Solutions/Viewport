@@ -4,7 +4,15 @@ All notable changes to Viewport are documented here.
 
 ## [Unreleased]
 
-First release: `v0.1.0`.
+## [0.1.1]
+
+- Linux desktop users can review and open VNC and RDP connections with
+  TigerVNC and Remmina. Install the appropriate viewer first.
+- Save, edit, reconnect and delete direct profiles. Sign in through the viewer.
+- Existing noVNC gateway connections remain separate. Native direct launch
+  is limited to Linux desktop builds and requires the updated hub definitions.
+
+## [0.1.0]
 
 ### Added
 - Viewport Forge thin shell (`com.tcs.viewport`): remote-desktop screens are

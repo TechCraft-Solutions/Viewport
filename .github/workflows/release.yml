@@ -4,11 +4,11 @@ name: Release
 # TechCraft-Solutions/forge-ci: app-release.yml builds every platform and
 # attaches the artifacts to one GitHub Release.
 #
-#   git tag v0.1.0 && git push techcraft v0.1.0
+#   git tag v0.1.1 && git push techcraft v0.1.1
 #
 # A manual run (workflow_dispatch) rebuilds and republishes an existing tag.
-# The engine commits to build against are pinned in ci/pinned-refs.env; the
-# shared workflow reads that file from this checkout.
+# v0.1.1 uses the tested engine revisions through shared workflow inputs.
+# Other versions retain the defaults in ci/pinned-refs.env.
 #
 # content_mode: hub ships content-free packages: the program pulls its whole
 # tree (and the shared forge catalogue) from the Forge hub at first run, so
@@ -36,20 +36,23 @@ concurrency:
 
 jobs:
   release:
+    if: github.repository == 'TechCraft-Solutions/Viewport'
     name: Release
     uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.19
     with:
       app_name: Viewport
       app_slug: viewport
       bundle_id: com.tcs.viewport
-      app_description: Remote desktop for your Linux machine
+      app_description: Remote desktop connections with VNC and RDP on Linux
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
+      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.1' && '33c59c8d8118af9b6b8e97c6da8fda8c0a509102' || '' }}
+      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.1' && '5f6dbef9834199224bfe98a30af0b38c2ca57289' || '' }}
       tag: ${{ inputs.tag || '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
-      # The hub address shipped in the package (setup page skipped when valid).
-      FORGE_HUB_URI: ${{ secrets.FORGE_HUB_URI }}
+      # hub.env is public. Keep authenticated connections on the operator's device.
+      FORGE_HUB_URI: ${{ !contains(secrets.FORGE_HUB_URI, '@') && !contains(secrets.FORGE_HUB_URI, '?') && secrets.FORGE_HUB_URI || 'mongodb://127.0.0.1:27018/' }}
       FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
       ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
