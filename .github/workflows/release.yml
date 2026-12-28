@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rusnakdima/nosql_orm
-          ref: 4b438319a49996000b8b3a66e5c2be9b41d3c3c4
+          ref: cf935aa2036f56705a2b31acf66248190b346243
           persist-credentials: false
       - name: Build permission check
         run: cargo build --features mongo --bin forge-check-client
@@ -69,8 +69,8 @@ jobs:
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
       organization_forge: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' }}
-      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '9e045003c064331e2eb52cb85a653a780f9fcf75' || '' }}
-      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '4b438319a49996000b8b3a66e5c2be9b41d3c3c4' || '' }}
+      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '93de15e6e31e024906634f50a375e6da4d68a881' || '' }}
+      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'cf935aa2036f56705a2b31acf66248190b346243' || '' }}
       tag: ${{ inputs.tag || '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
