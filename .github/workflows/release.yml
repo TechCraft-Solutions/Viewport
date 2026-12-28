@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rusnakdima/nosql_orm
-          ref: 14cc50b1c270e6286193ba536ef5eaaec42c231d
+          ref: 4b438319a49996000b8b3a66e5c2be9b41d3c3c4
           persist-credentials: false
       - name: Build permission check
         run: cargo build --features mongo --bin forge-check-client
@@ -60,7 +60,7 @@ jobs:
     needs: verify-client
     if: github.repository == 'TechCraft-Solutions/Viewport'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.19
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@ea5addaa4d89abc572cd372dd51f14b5bde918c7
     with:
       app_name: Viewport
       app_slug: viewport
@@ -68,8 +68,9 @@ jobs:
       app_description: Remote desktop connections with VNC and RDP on Linux and Android
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
-      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '22963e6eae821dc4f176c125fa1dd6c88da10169' || '' }}
-      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '5f6dbef9834199224bfe98a30af0b38c2ca57289' || '' }}
+      organization_forge: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' }}
+      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '9c23e45b484e37ca9a7c336b2b0fdb197315e637' || '' }}
+      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '4b438319a49996000b8b3a66e5c2be9b41d3c3c4' || '' }}
       tag: ${{ inputs.tag || '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
