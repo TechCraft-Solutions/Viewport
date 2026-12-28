@@ -69,7 +69,7 @@ jobs:
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
       organization_forge: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' }}
-      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '9c23e45b484e37ca9a7c336b2b0fdb197315e637' || '' }}
+      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '9e045003c064331e2eb52cb85a653a780f9fcf75' || '' }}
       nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '4b438319a49996000b8b3a66e5c2be9b41d3c3c4' || '' }}
       tag: ${{ inputs.tag || '' }}
     secrets:
