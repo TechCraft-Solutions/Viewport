@@ -6,6 +6,8 @@ All notable changes to Viewport are documented here.
 
 ### 0.1.3 candidate
 
+- Keep forms open during unchanged background schema polls.
+
 - Refresh saved devices immediately after create, edit and delete with the updated hub workflows.
 - Include VNC and RDP review and viewer handoff in Android builds without enabling SSH.
 - Use the verified shared Linux installer configuration and RPM preview version handling.
