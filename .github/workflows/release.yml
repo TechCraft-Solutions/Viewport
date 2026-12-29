@@ -4,11 +4,11 @@ name: Release
 # TechCraft-Solutions/forge-ci: app-release.yml builds every platform and
 # attaches the artifacts to one GitHub Release.
 #
-#   git tag v0.1.2 && git push techcraft v0.1.2
+#   git tag v0.1.3 && git push techcraft v0.1.3
 #
-# A manual run (workflow_dispatch) rebuilds and republishes an existing tag.
+# A manual run without a tag builds artifacts only.
 # v0.1.2 uses the tested engine revisions through shared workflow inputs.
-# Other versions retain the defaults in ci/pinned-refs.env.
+# The current candidate pins the Android remote desktop feature below.
 #
 # content_mode: hub ships content-free packages: the program pulls its whole
 # tree (and the shared forge catalogue) from the Forge hub at first run, so
@@ -20,10 +20,11 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to (re)build and publish
-        required: true
+        description: Existing tag to publish (leave empty for build only)
+        required: false
+        default: ""
       platforms:
-        description: "Comma list to build (linux,windows,macos,android); empty = all"
+        description: "Comma list to build (linux,windows,macos,android); empty = Linux, Windows and Android"
         required: false
         default: ""
 
@@ -38,17 +39,18 @@ jobs:
   release:
     if: github.repository == 'TechCraft-Solutions/Viewport'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@b7e0d34fb7a9a0b4887e78ab69086f5fa51e27c2
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@8e10b7b30ef2c55760fef99e6e5224b5b7f6c289
     with:
       app_name: Viewport
       app_slug: viewport
       bundle_id: com.tcs.viewport
       app_description: Remote desktop connections with VNC and RDP on Linux and Android
-      platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
+      platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
-      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' || '' }}
-      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' || '' }}
+      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' || '8c7af31b481107f3014da5ca06dcd5c492c2ebd2' }}
+      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' || '8693a54a268cb20b8b33b4b60bd7fc860dcc5e92' }}
       tag: ${{ inputs.tag || '' }}
+      publish: ${{ github.event_name == 'push' || inputs.tag != '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
       # The shared packager embeds this value. Use a deployment-specific hub account.

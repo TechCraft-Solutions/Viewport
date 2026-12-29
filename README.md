@@ -1,11 +1,17 @@
 # Viewport
 
-Remote desktop for your Linux machine: watch and drive the desktop that owns
-the screen (archpc) from anywhere, through a typed control channel instead of
-shell strings.
+Save devices, review a destination and open a VNC or RDP viewer. On Android,
+install a compatible viewer for direct connections. The viewer handles passwords,
+certificate prompts and disconnection. Closing the Viewport confirmation cancels
+the handoff.
 
-Bundle id: `com.tcs.viewport` · Platforms: desktop (Linux, macOS, Windows) and
-an optional server-rendered web mode.
+For an in-app session on Android, choose **Add web connection** and select a
+saved host with a noVNC gateway on port 6080. A plain VNC server alone cannot
+serve the embedded viewer. Use **Disconnect** to close the web session.
+
+Bundle ID `com.tcs.viewport`. The 0.1.3 candidate targets Linux, Windows and
+Android by default. macOS is opt-in. A manual build without a tag produces
+artifacts only.
 
 Viewport is a Forge thin shell: the `viewport` crate only boots the bundle
 (`forge::start("com.tcs.viewport")`), and every screen, model and chain is

@@ -4,6 +4,13 @@ All notable changes to Viewport are documented here.
 
 ## [Unreleased]
 
+### 0.1.3 candidate
+
+- Refresh saved devices immediately after create, edit and delete with the updated hub workflows.
+- Include VNC and RDP review and viewer handoff in Android builds without enabling SSH.
+- Use the verified shared Linux installer configuration and RPM preview version handling.
+- Default to Linux, Windows and Android. macOS is opt-in during the hosted runner transition.
+
 ## [0.1.2]
 
 - Review VNC and RDP destinations on Android and open an installed viewer.
