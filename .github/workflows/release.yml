@@ -39,7 +39,7 @@ jobs:
   release:
     if: github.repository == 'TechCraft-Solutions/Viewport'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@8e10b7b30ef2c55760fef99e6e5224b5b7f6c289
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@1f8466b97fba8f24724f26bdb12688b72d7f6f54
     with:
       app_name: Viewport
       app_slug: viewport
@@ -50,12 +50,12 @@ jobs:
       forge_ref: >-
         ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' ||
         (inputs.tag || github.ref_name) != 'v0.1.0' &&
-        (inputs.tag || github.ref_name) != 'v0.1.1' && '97e644fab310a8847dafac64c612271a03cd3965' ||
+        (inputs.tag || github.ref_name) != 'v0.1.1' && 'c553ac2d0e82fa798b3cecfff6671061621c6a8f' ||
         'eea2a749f8aa6ce1c49e8313fa86f3e760403413' }}
       nosql_ref: >-
         ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' ||
         (inputs.tag || github.ref_name) != 'v0.1.0' &&
-        (inputs.tag || github.ref_name) != 'v0.1.1' && '666f6d4e228585a80517dfc17b4eff64212e52d7' ||
+        (inputs.tag || github.ref_name) != 'v0.1.1' && 'f34a14dd9be90bbb816cb3a032bdae0bcc623f32' ||
         '8693a54a268cb20b8b33b4b60bd7fc860dcc5e92' }}
       tag: ${{ inputs.tag || '' }}
       publish: ${{ github.event_name == 'push' || inputs.tag != '' }}
