@@ -39,7 +39,7 @@ jobs:
   release:
     if: github.repository == 'TechCraft-Solutions/Viewport'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@5d0315eeaf3c8666ffd55033cf624ad239750bc9
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@40cf37b492059b38abed8bb3fc19cc6c26893e3c
     with:
       app_name: Viewport
       app_slug: viewport
@@ -48,14 +48,16 @@ jobs:
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
       forge_ref: >-
-        ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' ||
+        ${{ contains(fromJSON('["master","v0.1.6"]'), inputs.tag || github.ref_name) && 'ff8f61193bce1b0dbafa3fa8c1d9682187572c7c' ||
+        (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' ||
         (inputs.tag || github.ref_name) == 'v0.1.3' && '4da9b340753a832bb4cd8901d2f8b9314eafcf6f' ||
         (inputs.tag || github.ref_name) == 'v0.1.4' && '4f8552ed010ffc5605c589878e09b6fa2a3350da' ||
         (inputs.tag || github.ref_name) != 'v0.1.0' &&
         (inputs.tag || github.ref_name) != 'v0.1.1' && '507665f10f55186b72f9b690655039250f629c2b' ||
         'eea2a749f8aa6ce1c49e8313fa86f3e760403413' }}
       nosql_ref: >-
-        ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' ||
+        ${{ contains(fromJSON('["master","v0.1.6"]'), inputs.tag || github.ref_name) && '7135d3061d9b6247b5912e8558f8dbb9ccb908fe' ||
+        (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' ||
         (inputs.tag || github.ref_name) != 'v0.1.0' &&
         (inputs.tag || github.ref_name) != 'v0.1.1' && 'ee17e1e169dbb97fcb0af48d2f06d3370c18b02e' ||
         '8693a54a268cb20b8b33b4b60bd7fc860dcc5e92' }}
